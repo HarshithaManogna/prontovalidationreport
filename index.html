@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pronto Moto Services - Valuation Report</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <div id="app" class="py-4 sm:py-10 flex flex-col items-center">
+        <!-- Controls -->
+        <div class="mb-8 flex flex-wrap justify-center gap-3 no-print w-full max-w-5xl px-4">
+            <button id="download-pdf" class="flex items-center justify-center gap-2 bg-blue-600 text-white px-4 sm:px-6 py-2 rounded-lg shadow-md hover:bg-blue-700 transition-colors font-bold text-sm sm:text-base flex-1 min-w-[160px]">
+                <i data-lucide="download" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                <span>Generate PDF</span>
+            </button>
+
+            <button id="download-excel" class="flex items-center justify-center gap-2 bg-green-600 text-white px-4 sm:px-6 py-2 rounded-lg shadow-md hover:bg-green-700 transition-colors font-bold text-sm sm:text-base flex-1 min-w-[160px]">
+                <i data-lucide="file-spreadsheet" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                <span>Excel</span>
+            </button>
+            
+            <div id="video-link-container" class="flex items-center gap-2 bg-white px-4 py-2 rounded-lg shadow-md border-2 border-blue-200 w-full lg:flex-1 lg:max-w-md">
+                <div class="flex items-center gap-1.5 shrink-0 border-r border-gray-200 pr-2 mr-1">
+                    <i data-lucide="video" class="w-4 h-4 text-blue-500"></i>
+                    <span class="text-[10px] font-bold text-blue-600 uppercase tracking-wider hidden sm:inline">Video Link</span>
+                </div>
+                <input type="text" id="video-link-input" placeholder="Paste URL (YouTube, Drive, etc.)" class="flex-1 bg-transparent outline-none text-sm font-medium text-gray-700">
+            </div>
+
+            <button id="add-photo" class="flex items-center justify-center gap-2 bg-purple-600 text-white px-4 sm:px-6 py-2 rounded-lg shadow-md hover:bg-purple-700 transition-colors font-bold text-sm sm:text-base flex-1 min-w-[160px]">
+                <i data-lucide="plus-circle" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                <span>Add Photo</span>
+            </button>
+
+            <button id="reset-form" class="flex items-center justify-center gap-2 bg-red-50 text-red-600 border-2 border-red-200 px-4 sm:px-6 py-2 rounded-lg shadow-md hover:bg-red-100 transition-colors font-bold text-sm sm:text-base flex-1 min-w-[160px]">
+                <i data-lucide="trash-2" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                <span>Reset Form</span>
+            </button>
+
+            <!-- Zoom Controls -->
+            <div class="flex items-center gap-2 bg-white px-3 py-2 rounded-lg shadow-md border-2 border-gray-200 no-print">
+                <button id="zoom-out" class="p-1 hover:bg-gray-100 rounded text-gray-600" title="Zoom Out">
+                    <i data-lucide="minus" class="w-4 h-4"></i>
+                </button>
+                <span id="zoom-level" class="text-xs font-bold text-gray-600 min-w-[40px] text-center">100%</span>
+                <button id="zoom-in" class="p-1 hover:bg-gray-100 rounded text-gray-600" title="Zoom In">
+                    <i data-lucide="plus" class="w-4 h-4"></i>
+                </button>
+                <button id="zoom-reset" class="ml-1 text-[10px] font-bold text-blue-600 hover:underline uppercase">Reset</button>
+            </div>
+        </div>
+
+        <!-- Report Container -->
+        <div class="w-full overflow-x-auto pb-10 flex justify-start lg:justify-center px-4">
+            <div id="report-container" class="flex flex-col gap-0 min-w-[210mm] origin-top transition-transform duration-200 shadow-2xl">
+                <!-- Pages will be injected here by script.js -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden table for Excel export -->
+    <table id="hidden-excel-table" class="hidden"></table>
+
+    <script src="script.js"></script>
+</body>
+</html>
