@@ -42,6 +42,7 @@ let data = {
     valuationAmount: '',
     remarks: 'VEHICLE IS IN GOOD RUNNING CONDITION.',
     videoLink: '',
+    videoVisible: true,
     mainPhoto: '',
     chassisPhoto: '',
     stencilTrace: '',
@@ -221,6 +222,7 @@ function createPage1() {
                 <div class="border border-gray-300 flex flex-col">
                     ${createSectionHeader('TAX')}
                     ${createEditableCell('VALID UP TO', data.taxValidUpTo, 'taxValidUpTo', { isDate: true })}
+                    ${data.videoVisible ? `
                     <div class="mt-auto p-1 flex justify-end">
                         <a id="video-btn-page1" 
                            href="${data.videoLink ? (data.videoLink.startsWith('http') ? data.videoLink : 'https://' + data.videoLink) : '#'}" 
@@ -231,6 +233,7 @@ function createPage1() {
                             ${data.videoLink ? 'VIEW VIDEO' : 'NO VIDEO LINK'}
                         </a>
                     </div>
+                    ` : ''}
                 </div>
             </div>
         </div>
@@ -684,6 +687,11 @@ document.getElementById('video-link-input').oninput = function() {
         btn.className = `text-[8px] px-2 py-0.5 rounded-full flex items-center gap-1 font-bold border ${val ? 'bg-[#E8F0FE] text-[#1A73E8] border-[#1A73E8]' : 'bg-gray-100 text-gray-400 border-gray-300'}`;
         initIcons();
     }
+};
+
+document.getElementById('video-visibility-toggle').onchange = function() {
+    data.videoVisible = this.checked;
+    render();
 };
 
 document.getElementById('download-pdf').onclick = async function() {
